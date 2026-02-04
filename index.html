@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MIE - Modern Finance</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo-section">
+                <span class="logo-text">MIE.</span>
+            </div>
+        </header>
+
+        <main class="content">
+            <div id="home-page" class="page">
+                <div id="status-area"></div>
+                <div class="chart-section">
+                    <canvas id="myChart"></canvas>
+                </div>
+                <div class="today-section">
+                    <h2 class="section-title">รายการล่าสุด</h2>
+                    <div id="item-list"></div>
+                </div>
+            </div>
+
+            <div id="summary-page" class="page" style="display:none;">
+                <h2 class="section-title" id="year-title">สรุปรายปี</h2>
+                <div class="bar-chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="summary-card" id="monthly-summary"></div>
+            </div>
+
+            <div id="record-page" class="page" style="display:none;">
+                <h2 class="section-title">บันทึกรายการ</h2>
+                <div class="record-actions">
+                    <button class="btn-action-large expense" onclick="openModal('expense')">
+                        <span class="icon">💸</span> เพิ่มรายจ่าย
+                    </button>
+                    <button class="btn-action-large income" onclick="openModal('income')">
+                        <span class="icon">💰</span> เพิ่มรายรับ
+                    </button>
+                </div>
+            </div>
+
+            <div id="profile-page" class="page" style="display:none;">
+                <h2 class="section-title">ตั้งค่าผู้ใช้</h2>
+                <div class="profile-card">
+                    <div class="profile-img-container" onclick="document.getElementById('imageInput').click()">
+                        <img id="profile-img-display" src="https://files.catbox.moe/g7v3o5.png" class="profile-img">
+                        <div class="img-overlay">เปลี่ยนรูป</div>
+                    </div>
+                    <input type="file" id="imageInput" hidden accept="image/*" onchange="changeProfileImage(event)">
+                    <h3 id="display-name">ผู้ใช้งาน</h3>
+                    
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <span>รายรับรวม</span>
+                            <strong id="show-income">0</strong>
+                        </div>
+                        <div class="setting-item">
+                            <span>งบประมาณ</span>
+                            <strong id="show-budget">0</strong>
+                        </div>
+                        <div class="setting-btns">
+                            <button class="btn-secondary" onclick="setFinance()">ตั้งค่าการเงิน</button>
+                            <button class="btn-secondary" onclick="editName()">แก้ไขชื่อ</button>
+                        </div>
+                    </div>
+                    <button class="btn-danger" onclick="resetAll()">ล้างข้อมูลทั้งหมด</button>
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="changePage('record')">บันทึก</button>
+            <button class="nav-item active" onclick="changePage('home')">หน้าหลัก</button>
+            <button class="nav-item" onclick="changePage('summary')">สรุป</button>
+            <button class="nav-item" onclick="changePage('profile')">ผู้ใช้</button>
+        </nav>
+
+        <div id="addModal" class="modal">
+            <div class="modal-content">
+                <h3 id="modalTitle">เพิ่มรายการ</h3>
+                <input type="hidden" id="itemType" value="expense">
+                <input type="text" id="itemName" placeholder="ระบุชื่อรายการ (เช่น ค่าข้าว)">
+                <input type="number" id="itemAmount" placeholder="จำนวนเงิน">
+                <div id="category-wrapper">
+                    <select id="itemCategory">
+                        <option value="0">🍛 ค่าข้าว</option>
+                        <option value="1">🚗 เดินทาง</option>
+                        <option value="2">👕 แฟชั่น</option>
+                        <option value="3">💡 น้ำ/ไฟ</option>
+                        <option value="4">🎁 จิปาถะ</option>
+                    </select>
+                </div>
+                <div class="modal-btns">
+                    <button class="btn-modal-cancel" onclick="closeModal()">ยกเลิก</button>
+                    <button class="btn-modal-save" id="btnSave" onclick="saveData()">บันทึกรายการ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
